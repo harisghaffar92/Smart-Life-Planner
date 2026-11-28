@@ -1,0 +1,149 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 520" width="100%" role="img" aria-label="Smart Life Planner Live HTML Preview Mockup">
+  <defs>
+    <filter id="cardShadow" x="-4%" y="-4%" width="108%" height="110%">
+      <feDropShadow dx="0" dy="3" stdDeviation="6" flood-color="#0f291e" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <!-- Browser Chrome -->
+  <rect width="1100" height="520" rx="14" fill="#f4f7f5" stroke="#cdd9d1" stroke-width="1.5"/>
+  <rect width="1100" height="38" rx="14" fill="#e6ece8"/>
+  <rect y="24" width="1100" height="14" fill="#e6ece8"/>
+  <circle cx="24" cy="19" r="6" fill="#ff5f57"/>
+  <circle cx="44" cy="19" r="6" fill="#febc2e"/>
+  <circle cx="64" cy="19" r="6" fill="#28c840"/>
+  <rect x="110" y="9" width="880" height="20" rx="6" fill="#ffffff" stroke="#d5dfd8"/>
+  <text x="128" y="23" font-family="Consolas, monospace" font-size="11.5" fill="#4f5d55">
+    frontend/index.html — Smart Life Planner Visual Preview (PKR)
+  </text>
+
+  <!-- App Header -->
+  <rect x="0" y="38" width="1100" height="66" fill="#1b4332"/>
+  <text x="32" y="67" font-family="Segoe UI, system-ui, sans-serif" font-size="20" font-weight="700" fill="#ffffff">
+    Smart Life Planner — Visual Preview
+  </text>
+  <text x="32" y="89" font-family="Segoe UI, system-ui, sans-serif" font-size="12.5" fill="#d8f3dc">
+    Pakistan Domestic Trip Planner &amp; Monthly Household / Personal Budget Manager (PKR)
+  </text>
+
+  <!-- Disclaimer Banner -->
+  <rect x="32" y="118" width="1036" height="34" rx="6" fill="#fff8e6" stroke="#f0b429" stroke-width="1"/>
+  <rect x="32" y="118" width="5" height="34" rx="2" fill="#f0b429"/>
+  <text x="48" y="139" font-family="Segoe UI, system-ui, sans-serif" font-size="12" fill="#5c430d">
+    Cost Estimate Disclaimer: All PKR figures are approximate planning estimates, not guaranteed market prices.
+  </text>
+
+  <!-- Tabs -->
+  <rect x="32" y="164" width="176" height="30" rx="6" fill="#1b4332"/>
+  <text x="52" y="183" font-family="Segoe UI, system-ui, sans-serif" font-size="12.5" font-weight="600" fill="#ffffff">
+    Pakistan Trip Planner
+  </text>
+  <rect x="218" y="164" width="184" height="30" rx="6" fill="#ffffff" stroke="#1b4332"/>
+  <text x="236" y="183" font-family="Segoe UI, system-ui, sans-serif" font-size="12.5" font-weight="600" fill="#1b4332">
+    Monthly Budget Manager
+  </text>
+  <rect x="820" y="164" width="248" height="30" rx="6" fill="#ffffff" stroke="#cad6ce"/>
+  <text x="836" y="183" font-family="Segoe UI, system-ui, sans-serif" font-size="11.5" fill="#5c6b63">
+    Load JSON: trips.json / budgets.json
+  </text>
+
+  <!-- KPI Cards Row -->
+  <g filter="url(#cardShadow)" font-family="Segoe UI, system-ui, sans-serif">
+    <rect x="32" y="208" width="244" height="74" rx="10" fill="#ffffff" stroke="#dce5df"/>
+    <text x="48" y="230" font-size="11" font-weight="600" fill="#5c6b63">USER BUDGET</text>
+    <text x="48" y="261" font-size="21" font-weight="800" fill="#1b4332">PKR 130,000.00</text>
+
+    <rect x="296" y="208" width="244" height="74" rx="10" fill="#ffffff" stroke="#dce5df"/>
+    <text x="312" y="230" font-size="11" font-weight="600" fill="#5c6b63">ESTIMATED TOTAL (5D/4N)</text>
+    <text x="312" y="261" font-size="21" font-weight="800" fill="#1b4332">PKR 124,850.00</text>
+
+    <rect x="560" y="208" width="244" height="74" rx="10" fill="#ffffff" stroke="#dce5df"/>
+    <text x="576" y="230" font-size="11" font-weight="600" fill="#5c6b63">COST PER PERSON (2 PAX)</text>
+    <text x="576" y="261" font-size="21" font-weight="800" fill="#1b4332">PKR 62,425.00</text>
+
+    <rect x="824" y="208" width="244" height="74" rx="10" fill="#ffffff" stroke="#dce5df"/>
+    <text x="840" y="230" font-size="11" font-weight="600" fill="#5c6b63">FEASIBILITY STATUS</text>
+    <rect x="840" y="242" width="128" height="24" rx="12" fill="#e8f5ee"/>
+    <text x="858" y="258" font-size="12.5" font-weight="700" fill="#1b4332">Within Budget</text>
+  </g>
+
+  <!-- Left Panel: Cost Breakdown Table -->
+  <g filter="url(#cardShadow)" font-family="Segoe UI, system-ui, sans-serif">
+    <rect x="32" y="298" width="530" height="200" rx="10" fill="#ffffff" stroke="#dce5df"/>
+    <text x="50" y="324" font-size="14" font-weight="700" fill="#1f2933">
+      Lahore → Hunza Cost Breakdown (PKR)
+    </text>
+    <rect x="50" y="336" width="494" height="26" fill="#f0f5f2"/>
+    <text x="60" y="353" font-size="11.5" font-weight="700" fill="#1b4332">Component</text>
+    <text x="235" y="353" font-size="11.5" font-weight="700" fill="#1b4332">Details</text>
+    <text x="440" y="353" font-size="11.5" font-weight="700" fill="#1b4332">Amount</text>
+
+    <g font-size="11.5" fill="#1f2933">
+      <text x="60" y="380">Transport</text>
+      <text x="235" y="380" fill="#5c6b63">2 travellers via Bus</text>
+      <text x="440" y="380">PKR 32,000</text>
+      <line x1="50" y1="388" x2="544" y2="388" stroke="#eef2ef"/>
+
+      <text x="60" y="406">Accommodation</text>
+      <text x="235" y="406" fill="#5c6b63">1 room × 4 nights</text>
+      <text x="440" y="406">PKR 46,000</text>
+      <line x1="50" y1="414" x2="544" y2="414" stroke="#eef2ef"/>
+
+      <text x="60" y="432">Food &amp; Dining</text>
+      <text x="235" y="432" fill="#5c6b63">2 travellers × 5 days</text>
+      <text x="440" y="432">PKR 28,000</text>
+      <line x1="50" y1="440" x2="544" y2="440" stroke="#eef2ef"/>
+
+      <text x="60" y="458">Activities + Emergency (10%)</text>
+      <text x="235" y="458" fill="#5c6b63">7,500 + 11,350</text>
+      <text x="440" y="458">PKR 18,850</text>
+      <line x1="50" y1="466" x2="544" y2="466" stroke="#dce5df"/>
+
+      <text x="60" y="485" font-weight="700" fill="#1b4332">Total Estimated Cost</text>
+      <text x="235" y="485" fill="#5c6b63">Remaining: +PKR 5,150</text>
+      <text x="440" y="485" font-weight="700" fill="#1b4332">PKR 124,850</text>
+    </g>
+  </g>
+
+  <!-- Right Panel: Monthly Budget Snapshot -->
+  <g filter="url(#cardShadow)" font-family="Segoe UI, system-ui, sans-serif">
+    <rect x="580" y="298" width="488" height="200" rx="10" fill="#ffffff" stroke="#dce5df"/>
+    <text x="598" y="324" font-size="14" font-weight="700" fill="#1f2933">
+      Monthly Budget — Home &amp; Kitchen (2026-11)
+    </text>
+    <rect x="598" y="336" width="452" height="26" fill="#f0f5f2"/>
+    <text x="608" y="353" font-size="11.5" font-weight="700" fill="#1b4332">Category</text>
+    <text x="768" y="353" font-size="11.5" font-weight="700" fill="#1b4332">Planned</text>
+    <text x="862" y="353" font-size="11.5" font-weight="700" fill="#1b4332">Actual</text>
+    <text x="954" y="353" font-size="11.5" font-weight="700" fill="#1b4332">Status</text>
+
+    <g font-size="11.5" fill="#1f2933">
+      <text x="608" y="380">Groceries</text>
+      <text x="768" y="380">32,000</text>
+      <text x="862" y="380">29,500</text>
+      <rect x="954" y="368" width="78" height="17" rx="8" fill="#e8f5ee"/>
+      <text x="964" y="380" font-size="10.5" font-weight="600" fill="#1b4332">Within Plan</text>
+
+      <text x="608" y="408">Utilities</text>
+      <text x="768" y="408">14,000</text>
+      <text x="862" y="408">13,200</text>
+      <rect x="954" y="396" width="78" height="17" rx="8" fill="#e8f5ee"/>
+      <text x="964" y="408" font-size="10.5" font-weight="600" fill="#1b4332">Within Plan</text>
+
+      <text x="608" y="436">Gas &amp; Electricity</text>
+      <text x="768" y="436">9,000</text>
+      <text x="862" y="436">10,400</text>
+      <rect x="954" y="424" width="78" height="17" rx="8" fill="#fdecea"/>
+      <text x="966" y="436" font-size="10.5" font-weight="600" fill="#b42318">Overspent</text>
+
+      <text x="608" y="464">Rent &amp; Supplies</text>
+      <text x="768" y="464">27,000</text>
+      <text x="862" y="464">26,200</text>
+      <rect x="954" y="452" width="78" height="17" rx="8" fill="#e8f5ee"/>
+      <text x="964" y="464" font-size="10.5" font-weight="600" fill="#1b4332">Within Plan</text>
+
+      <text x="608" y="487" font-weight="700" fill="#1b4332">Savings: PKR 3,200 (3.76%)</text>
+      <text x="862" y="487" font-weight="700" fill="#1b4332">81,800 / 85,000</text>
+    </g>
+  </g>
+</svg>

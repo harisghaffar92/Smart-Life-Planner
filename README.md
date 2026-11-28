@@ -1,16 +1,14 @@
 <div align="center">
 
-# 🧭 Smart Life Planner
-
-**Practical Travel & Personal Finance Planning Built for Pakistan (PKR)**
+![Smart Life Planner Banner](assets/banner.svg)
 
 ![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)
 ![Pytest](https://img.shields.io/badge/Pytest-71%20Passed-2E7D32?style=for-the-badge&logo=pytest&logoColor=white)
 ![ReportLab](https://img.shields.io/badge/PDF-ReportLab-B71C1C?style=for-the-badge&logo=adobeacrobatreader&logoColor=white)
-![Architecture](https://img.shields.io/badge/Design-OOP%20%26%20Modular-1B4332?style=for-the-badge)
+![Architecture](https://img.shields.io/badge/Design-OOP%20%26%20UML-1B4332?style=for-the-badge)
 ![Currency](https://img.shields.io/badge/Currency-PKR-006600?style=for-the-badge)
 
-[Features](#-core-modules) • [Architecture](#️-system-architecture) • [Workflow](#-trip-lifecycle--safe-confirmation) • [Worked Examples](#-worked-examples--visual-charts) • [Quick Start](#-quick-start) • [Tests](#-automated-test-suite)
+[Live Preview](#-live-html-preview) • [Actors & UML](#-actors--uml-diagrams) • [Architecture](#️-system-architecture) • [Worked Examples](#-worked-examples--visual-charts) • [Named Test Cases](#-automated-test-suite--named-test-cases) • [Quick Start](#-quick-start)
 
 </div>
 
@@ -18,6 +16,17 @@
 
 > [!NOTE]
 > **Cost Estimate Disclaimer:** All destination figures in `data/destinations.json` are approximate planning estimates in **Pakistani Rupees (PKR)**, not guaranteed market prices. Seasonal demand, fuel prices, and local availability affect actual travel expenses.
+
+---
+
+## 🌐 Live HTML Preview
+
+Smart Life Planner ships with a self-contained browser preview at [frontend/index.html](frontend/index.html) that displays sample **Pakistan Trip Planner** and **Monthly Budget Manager** views and lets you load your own exported `data/trips.json` or `data/budgets.json` files locally.
+
+- **Open Online Live Preview (GitHub HTML Preview):** [Launch `frontend/index.html` Live Preview](https://htmlpreview.github.io/?https://github.com/harisghaffar92/Smart-Life-Planner/blob/main/frontend/index.html)
+- **Open Locally:** Double-click `frontend/index.html` or run `start frontend/index.html` (Windows) / `open frontend/index.html` (macOS).
+
+![Smart Life Planner Live HTML Preview](assets/live-preview.svg)
 
 ---
 
@@ -34,9 +43,203 @@
 
 ---
 
-## 🏗️ System Architecture
+## 🎭 Actors & UML Diagrams
 
-Smart Life Planner separates presentation, business services, domain models, and JSON/PDF persistence into clean, single-purpose layers.
+### System Actors
+
+| Actor | Role in Smart Life Planner | Primary Interactions |
+| :--- | :--- | :--- |
+| **Traveler (End User)** | Plans domestic Pakistan trips within a PKR budget | Enters budget, travellers, days/nights, preferences; reviews optimizer alternatives; edits drafts; confirms & exports Trip PDF |
+| **Household / Personal Budget User** | Manages monthly Home & Kitchen or Personal Finance budgets | Sets planned allocations, adds custom categories, logs/updates/deletes expenses, checks overspending alerts, exports Budget PDF |
+| **Developer / Maintainer** | Maintains destination estimates, config, and test suite | Updates `config/developer.json` and `data/destinations.json`, runs `pytest`, inspects `frontend/index.html` |
+| **Persistence & PDF Engine** | External system actor (`DataManager` + `ReportLab`) | Safely reads/writes `data/*.json`, creates `reports/`, renders multi-page PDFs with developer footers |
+
+### 1. UML Use Case Diagram (Actors & System Boundaries)
+
+```mermaid
+flowchart LR
+    Traveler(["👤 Traveler"])
+    BudgetUser(["👤 Household / Budget User"])
+    Developer(["👨‍💻 Developer"])
+    PDFEngine(["🖨️ ReportLab & JSON Store"])
+
+    subgraph SLP["Smart Life Planner System"]
+        UC1(("Plan & Price Pakistan Trip"))
+        UC2(("Evaluate Feasibility & Alternatives"))
+        UC3(("Modify / Confirm / Cancel Draft"))
+        UC4(("Generate Day-Wise Itinerary"))
+        UC5(("Create Monthly Budget & Categories"))
+        UC6(("Record & Filter Expenses"))
+        UC7(("Detect Overspending & Savings"))
+        UC8(("Export Confirmed PDF Report"))
+        UC9(("View Report History & Dev Info"))
+    end
+
+    Traveler --> UC1
+    Traveler --> UC2
+    Traveler --> UC3
+    Traveler --> UC4
+    Traveler --> UC8
+
+    BudgetUser --> UC5
+    BudgetUser --> UC6
+    BudgetUser --> UC7
+    BudgetUser --> UC8
+
+    Developer --> UC9
+    UC3 --> PDFEngine
+    UC5 --> PDFEngine
+    UC8 --> PDFEngine
+    UC9 --> PDFEngine
+```
+
+### 2. UML Class Diagram (Models, Services & Persistence)
+
+```mermaid
+classDiagram
+    class Destination {
+        +str name
+        +str region
+        +str destination_type
+        +float transport_cost_per_person
+        +float accommodation_cost_per_room_night
+        +float food_cost_per_person_day
+        +float activities_misc_cost
+        +int room_capacity
+        +list supported_categories
+        +supports_category(category) bool
+        +matches_type(dest_type) bool
+    }
+
+    class Trip {
+        +str trip_id
+        +float budget
+        +int travellers
+        +str destination
+        +str departure_city
+        +int days
+        +int nights
+        +str feasibility_status
+        +float shortage
+        +bool confirmed
+        +clone() Trip
+        +to_dict() dict
+    }
+
+    class Expense {
+        +int expense_id
+        +str category
+        +float amount
+        +str description
+        +str date
+        +to_dict() dict
+    }
+
+    class Budget {
+        +str month
+        +str budget_type
+        +float total_amount
+        +dict category_planned
+        +list expenses
+        +set custom_categories
+        +bool confirmed
+        +clone() Budget
+    }
+
+    class TripCostCalculator {
+        +calculate(trip, destination) CostBreakdown
+        +calculate_from_params(...) CostBreakdown
+    }
+
+    class TripFeasibilityChecker {
+        +evaluate(budget, total_cost) FeasibilityResult
+    }
+
+    class TripOptimizer {
+        +generate_alternatives(trip, current_dest, all_dests) dict
+    }
+
+    class TripPlanner {
+        +deque action_history
+        +Trip draft_trip
+        +Trip confirmed_trip
+        +create_trip(...) Trip
+        +modify_trip(...) Trip
+        +confirm_trip() Trip
+        +cancel_draft() Trip
+    }
+
+    class MonthlyBudgetManager {
+        +deque action_history
+        +Budget active_budget
+        +Budget confirmed_budget
+        +create_budget(...) Budget
+        +add_expense(...) Expense
+        +get_summary() dict
+        +confirm_budget() Budget
+    }
+
+    class DataManager {
+        +load_destinations() dict
+        +load_trips() list
+        +save_trips(trips) bool
+        +load_budgets() list
+        +save_budgets(budgets) bool
+        +load_developer_config() dict
+    }
+
+    class PDFGenerator {
+        +generate_trip_pdf(trip) Path
+        +generate_budget_pdf(manager) Path
+    }
+
+    Budget "1" *-- "0..*" Expense : contains
+    TripPlanner "1" o-- "0..*" Destination : loads
+    TripPlanner "1" --> "0..1" Trip : manages
+    TripPlanner --> TripCostCalculator : uses
+    TripPlanner --> TripFeasibilityChecker : uses
+    TripPlanner --> TripOptimizer : uses
+    TripPlanner --> DataManager : persists via
+    MonthlyBudgetManager "1" --> "0..1" Budget : manages
+    MonthlyBudgetManager --> DataManager : persists via
+    PDFGenerator --> DataManager : reads config & reports dir
+    PDFGenerator ..> Trip : exports confirmed
+    PDFGenerator ..> MonthlyBudgetManager : exports confirmed
+```
+
+### 3. UML Sequence Diagram (Over-Budget Optimization, Draft Edit & PDF Export)
+
+```mermaid
+sequenceDiagram
+    actor Traveler as 👤 Traveler
+    participant CLI as SmartLifePlannerCLI
+    participant TP as TripPlanner
+    participant Calc as TripCostCalculator
+    participant Opt as TripOptimizer
+    participant DM as DataManager
+    participant PDF as PDFGenerator
+
+    Traveler->>CLI: Enter trip inputs (Hunza, 4 pax, 4D/3N, PKR 60,000)
+    CLI->>TP: create_trip(...)
+    TP->>Calc: calculate(trip, destination)
+    Calc-->>TP: CostBreakdown (total_cost > 60,000)
+    TP-->>CLI: Draft Trip (status="Over Budget", shortage)
+    Traveler->>CLI: Request budget-saving alternatives
+    CLI->>TP: get_alternatives()
+    TP->>Opt: generate_alternatives(...)
+    Opt-->>CLI: Ranked affordable options + exact Increase Budget
+    Traveler->>CLI: Modify draft parameters (modify_trip) & Confirm
+    CLI->>TP: confirm_trip()
+    TP->>DM: save_trips(trips.json)
+    Traveler->>CLI: Export Confirmed Trip to PDF
+    CLI->>PDF: generate_trip_pdf(confirmed_trip)
+    PDF->>DM: ensure_reports_dir() & load_developer_config()
+    PDF-->>CLI: Unique PDF path in reports/
+```
+
+---
+
+## 🏗️ System Architecture
 
 ```mermaid
 flowchart TB
@@ -95,8 +298,6 @@ flowchart TB
 ---
 
 ## 🔄 Trip Lifecycle & Safe Confirmation
-
-Unconfirmed edits remain isolated in a draft copy (`draft_trip`) so cancelling never corrupts a previously confirmed plan or disk JSON record.
 
 ```mermaid
 stateDiagram-v2
@@ -198,28 +399,46 @@ xychart-beta
 
 ---
 
+## 🧪 Automated Test Suite & Named Test Cases
+
+Run all **8 `pytest` modules** (isolated via `tmp_path`, leaving workspace `data/` and `reports/` untouched):
+
+```bash
+python -m pytest -v
+```
+
+### Summary by Test File (`71` Passed Cases)
+
+| Test Module | Cases | Named Test Cases Included |
+| :--- | :---: | :--- |
+| `tests/test_validators.py` | `43` | `test_validate_positive_finite_number_rejects_invalid`, `test_validate_non_negative_finite_number_rejects_invalid`, `test_validate_non_negative_finite_number_accepts_zero`, `test_validate_positive_int_rejects_invalid`, `test_validate_non_empty_string_rejects_blank_and_non_str`, `test_validate_non_empty_string_trims_whitespace`, `test_validate_days_and_nights_valid`, `test_validate_days_and_nights_rejects_invalid`, `test_validate_travellers_caps`, `test_validate_menu_choice_and_date` |
+| `tests/test_calculations.py` | `8` | `test_calculate_rooms_required_ceiling_math`, `test_zero_night_trip_accommodation_is_zero`, `test_emergency_allowance_and_safe_division`, `test_format_pkr_and_invalid_inputs` |
+| `tests/test_trip_calculator_and_feasibility.py` | `5` | `test_single_traveller_and_zero_night_trip`, `test_emergency_allowance_pushes_cost_over_budget`, `test_exact_budget_boundary_minus_one_and_plus_one` |
+| `tests/test_trip_optimizer_and_planner.py` | `4` | `test_trip_optimizer_finds_genuine_alternatives_only`, `test_trip_optimizer_no_affordable_destination_under_tiny_budget`, `test_dynamic_edit_confirm_vs_cancel_preserves_confirmed_trip`, `test_itinerary_for_zero_night_and_multiday_trips` |
+| `tests/test_data_manager.py` | `3` | `test_data_manager_seeds_destinations_and_creates_reports_dir`, `test_data_manager_handles_corrupted_and_empty_json_safely`, `test_data_manager_roundtrip_trips_and_budgets` |
+| `tests/test_models.py` | `3` | `test_destination_model_matching_and_serialization`, `test_trip_model_rejects_invalid_boundaries`, `test_expense_and_budget_models_roundtrip` |
+| `tests/test_pdf_generator_and_cli.py` | `3` | `test_pdf_refuses_unconfirmed_trip_and_budget`, `test_pdf_unique_filenames_and_multipage_footer_on_every_page`, `test_cli_developer_info_and_exit_gracefully` |
+| `tests/test_budget_manager_and_reports.py` | `2` | `test_budget_categories_expenses_overspending_and_savings`, `test_budget_confirm_cancel_and_report_counts` |
+
+---
+
 ## 🚀 Quick Start
 
-### 1. Install Dependencies
 ```bash
 git clone https://github.com/harisghaffar92/Smart-Life-Planner.git
 cd Smart-Life-Planner
 pip install -r requirements.txt
-```
-
-### 2. Run the Interactive CLI
-```bash
 python main.py
 ```
-
-### 3. Open the Visual HTML Preview
-Open [frontend/index.html](frontend/index.html) directly in your browser. You can switch between **Pakistan Trip Planner** and **Monthly Budget Manager** sample views or upload your own `data/trips.json` / `data/budgets.json` file locally.
 
 <details>
 <summary>📁 Project Directory Tree & Developer Config</summary>
 
 ```text
 Smart Life Planner/
+├── assets/
+│   ├── banner.svg                 # Vector hero banner for README
+│   └── live-preview.svg           # Vector HTML preview illustration
 ├── config/developer.json          # Developer metadata used in CLI & PDF footers
 ├── data/
 │   ├── destinations.json          # 10 Pakistan destinations with PKR cost estimates
@@ -260,28 +479,6 @@ Smart Life Planner/
 | Generated PDFs | Delete `reports/*.pdf` (keep `reports/.gitkeep`) |
 
 </details>
-
----
-
-## 🧪 Automated Test Suite
-
-Run all **8 `pytest` modules** (isolated via `tmp_path`, leaving workspace `data/` and `reports/` untouched):
-
-```bash
-python -m pytest -v
-```
-
-| Test Module | Focus & Edge Cases Covered | Cases | Status |
-| :--- | :--- | :---: | :---: |
-| `tests/test_validators.py` | `NaN`, `inf`, `bool`, negative/zero bounds, blank strings, `nights > days`, caps | `43` | ✅ |
-| `tests/test_calculations.py` | Ceiling rooms, 0-night accommodation (`0.0`), emergency rate, safe division | `8` | ✅ |
-| `tests/test_trip_calculator_and_feasibility.py` | 1 traveller, emergency pushing over budget, exact vs `±PKR 1` boundaries | `5` | ✅ |
-| `tests/test_trip_optimizer_and_planner.py` | Genuine alternatives only, tight-budget fallback, confirm vs cancel, itineraries | `4` | ✅ |
-| `tests/test_data_manager.py` | Destination auto-seeding, corrupted/empty JSON resilience, `reports/` creation | `3` | ✅ |
-| `tests/test_models.py` | `Destination`, `Trip`, `Expense`, `Budget` validation & JSON roundtrips | `3` | ✅ |
-| `tests/test_pdf_generator_and_cli.py` | Unconfirmed PDF guard, unique filenames, multi-page footers, CLI navigation | `3` | ✅ |
-| `tests/test_budget_manager_and_reports.py` | Duplicate IDs/categories, blank filters, overspending alerts, savings `%`, `Counter` | `2` | ✅ |
-| **Total** | **Full Suite Verification** | **`71`** | ✅ |
 
 ---
 

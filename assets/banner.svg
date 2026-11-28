@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 260" width="100%" role="img" aria-label="Smart Life Planner Banner">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f291e"/>
+      <stop offset="55%" stop-color="#1b4332"/>
+      <stop offset="100%" stop-color="#2d6a4f"/>
+    </linearGradient>
+    <linearGradient id="peakGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#52b788" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#1b4332" stop-opacity="0.05"/>
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f6c453"/>
+      <stop offset="100%" stop-color="#f09d51"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="260" rx="18" fill="url(#bgGrad)"/>
+
+  <!-- Decorative Mountain Silhouettes (Karakoram / Northern Pakistan motif) -->
+  <polygon points="620,260 760,120 890,260" fill="url(#peakGrad)"/>
+  <polygon points="780,260 955,75 1130,260" fill="url(#peakGrad)"/>
+  <polygon points="940,260 1075,135 1200,260" fill="#74c69d" fill-opacity="0.14"/>
+  <polyline points="920,115 955,75 990,115 972,110 955,120 938,108" fill="none" stroke="#d8f3dc" stroke-opacity="0.45" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Subtle Grid Circles -->
+  <circle cx="1100" cy="52" r="24" fill="url(#goldGrad)" fill-opacity="0.88"/>
+  <circle cx="1100" cy="52" r="36" fill="none" stroke="#f6c453" stroke-opacity="0.28" stroke-width="2"/>
+
+  <!-- Left Accent Bar -->
+  <rect x="48" y="46" width="6" height="168" rx="3" fill="url(#goldGrad)"/>
+
+  <!-- Pill Badge -->
+  <rect x="74" y="46" width="248" height="28" rx="14" fill="#d8f3dc" fill-opacity="0.14" stroke="#95d5b2" stroke-opacity="0.45"/>
+  <text x="90" y="65" font-family="Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" fill="#d8f3dc" letter-spacing="0.6">
+    PAKISTAN TRIP &amp; FINANCE SUITE
+  </text>
+
+  <!-- Main Title -->
+  <text x="74" y="122" font-family="Segoe UI, system-ui, -apple-system, sans-serif" font-size="44" font-weight="800" fill="#ffffff">
+    Smart Life Planner
+  </text>
+
+  <!-- Subtitle -->
+  <text x="74" y="158" font-family="Segoe UI, system-ui, -apple-system, sans-serif" font-size="18" fill="#d8f3dc" fill-opacity="0.92">
+    Object-Oriented Python 3.10+ CLI • PKR Trip Optimization • Monthly Budgets • ReportLab PDF
+  </text>
+
+  <!-- Feature Pills -->
+  <g font-family="Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" font-weight="600">
+    <rect x="74" y="184" width="128" height="30" rx="8" fill="#ffffff" fill-opacity="0.12"/>
+    <text x="90" y="204" fill="#ffffff">10 Destinations</text>
+
+    <rect x="214" y="184" width="146" height="30" rx="8" fill="#ffffff" fill-opacity="0.12"/>
+    <text x="230" y="204" fill="#ffffff">0-Night Day Trips</text>
+
+    <rect x="372" y="184" width="144" height="30" rx="8" fill="#ffffff" fill-opacity="0.12"/>
+    <text x="388" y="204" fill="#ffffff">Monthly Budgets</text>
+
+    <rect x="528" y="184" width="138" height="30" rx="8" fill="#f6c453" fill-opacity="0.22" stroke="#f6c453" stroke-opacity="0.55"/>
+    <text x="546" y="204" fill="#ffe8a3">71 Pytest Cases</text>
+  </g>
+</svg>
