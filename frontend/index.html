@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Life Planner — Pakistan Trip &amp; Monthly Budget Preview</title>
+  <style>
+    :root {
+      --bg: #f4f7f5;
+      --card: #ffffff;
+      --primary: #1b4332;
+      --accent: #2d6a4f;
+      --muted: #5c6b63;
+      --border: #dce5df;
+      --warn-bg: #fff8e6;
+      --warn-border: #f0b429;
+      --ok-bg: #e8f5ee;
+      --ok-text: #1b4332;
+      --over-bg: #fdecea;
+      --over-text: #b42318;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: #1f2933;
+      line-height: 1.5;
+    }
+    header {
+      background: var(--primary);
+      color: #fff;
+      padding: 1.5rem 2rem;
+    }
+    header h1 { margin: 0 0 0.25rem; font-size: 1.6rem; }
+    header p { margin: 0; opacity: 0.9; font-size: 0.95rem; }
+    main {
+      max-width: 1100px;
+      margin: 1.5rem auto;
+      padding: 0 1rem 2rem;
+    }
+    .disclaimer {
+      background: var(--warn-bg);
+      border-left: 4px solid var(--warn-border);
+      padding: 0.85rem 1rem;
+      border-radius: 6px;
+      margin-bottom: 1.25rem;
+      font-size: 0.92rem;
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+      margin-bottom: 1.25rem;
+    }
+    .tab-btn {
+      border: 1px solid var(--primary);
+      background: #fff;
+      color: var(--primary);
+      padding: 0.55rem 1rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+    }
+    .file-upload {
+      margin-left: auto;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.15rem;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+      margin-bottom: 1.25rem;
+    }
+    .metric-label { font-size: 0.82rem; color: var(--muted); text-transform: uppercase; }
+    .metric-value { font-size: 1.35rem; font-weight: 700; margin-top: 0.25rem; color: var(--primary); }
+    .badge {
+      display: inline-block;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+    .badge.ok { background: var(--ok-bg); color: var(--ok-text); }
+    .badge.over { background: var(--over-bg); color: var(--over-text); }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 0.5rem;
+      font-size: 0.93rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 0.6rem 0.75rem;
+      border-bottom: 1px solid var(--border);
+    }
+    th {
+      background: #f0f5f2;
+      color: var(--primary);
+      font-weight: 600;
+    }
+    select {
+      padding: 0.45rem 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 0.92rem;
+    }
+    .hidden { display: none; }
+    ul { padding-left: 1.2rem; margin: 0.5rem 0 0; }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      padding: 1rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Smart Life Planner — Visual Preview</h1>
+    <p>Pakistan Domestic Trip Planner &amp; Monthly Household / Personal Budget Manager (PKR)</p>
+  </header>
+
+  <main>
+    <div class="disclaimer">
+      <strong>Cost Estimate Disclaimer:</strong> All PKR figures shown in Smart Life Planner are approximate planning estimates, not guaranteed market prices. Always confirm seasonal transport and hotel rates before booking.
+    </div>
+
+    <div class="toolbar">
+      <button class="tab-btn active" onclick="showTab('trips', this)">Pakistan Trip Planner</button>
+      <button class="tab-btn" onclick="showTab('budgets', this)">Monthly Budget Manager</button>
+      <label class="file-upload">
+        Load exported JSON (<code>trips.json</code> / <code>budgets.json</code>):
+        <input type="file" id="jsonLoader" accept=".json" />
+      </label>
+    </div>
+
+    <section id="tripsSection">
+      <div class="card">
+        <label for="tripSelect"><strong>Sample / Loaded Trip:</strong></label>
+        <select id="tripSelect" onchange="renderSelectedTrip()"></select>
+      </div>
+
+      <div class="grid" id="tripMetrics"></div>
+
+      <div class="card">
+        <h3>PKR Cost Breakdown</h3>
+        <table>
+          <thead>
+            <tr><th>Component</th><th>Details / Calculation</th><th>Amount (PKR)</th></tr>
+          </thead>
+          <tbody id="tripBreakdownBody"></tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <h3>Day-Wise Itinerary</h3>
+        <ul id="tripItineraryList"></ul>
+      </div>
+    </section>
+
+    <section id="budgetsSection" class="hidden">
+      <div class="card">
+        <label for="budgetSelect"><strong>Sample / Loaded Monthly Budget:</strong></label>
+        <select id="budgetSelect" onchange="renderSelectedBudget()"></select>
+      </div>
+
+      <div class="grid" id="budgetMetrics"></div>
+
+      <div class="card">
+        <h3>Category Breakdown</h3>
+        <table>
+          <thead>
+            <tr><th>Category</th><th>Planned (PKR)</th><th>Actual (PKR)</th><th>Difference (PKR)</th><th>Status</th></tr>
+          </thead>
+          <tbody id="budgetCategoryBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Smart Life Planner &bull; Python 3.10+ CLI + ReportLab PDF + HTML Preview
+  </footer>
+
+  <script>
+    const sampleTrips = [
+      {
+        trip_id: "SAMPLE-HUNZA",
+        destination: "Hunza",
+        departure_city: "Lahore",
+        travellers: 2,
+        days: 5,
+        nights: 4,
+        travel_category: "Standard",
+        transport_pref: "Bus",
+        accommodation_pref: "Standard Hotel",
+        budget: 130000,
+        feasibility_status: "Within Budget",
+        cost_breakdown: {
+          rooms_required: 1,
+          transport_cost: 32000,
+          accommodation_cost: 46000,
+          food_cost: 28000,
+          activities_misc_cost: 7500,
+          subtotal: 113500,
+          emergency_rate: 0.10,
+          emergency_allowance: 11350,
+          total_cost: 124850,
+          cost_per_person: 62425,
+          budget_difference: 5150
+        },
+        itinerary: [
+          "Day 1: Depart Lahore for Hunza (Gilgit-Baltistan) via Bus. Check-in, local walk. Overnight stay at Standard Hotel.",
+          "Day 2: Full-day exploration in Hunza featuring Baltit Fort & Altit Fort. Overnight stay at Standard Hotel.",
+          "Day 3: Full-day exploration in Hunza featuring Attabad Lake & Passu Cones. Overnight stay at Standard Hotel.",
+          "Day 4: Full-day exploration in Hunza featuring Eagle's Nest sunset viewpoint. Overnight stay at Standard Hotel.",
+          "Day 5: Breakfast, Karimabad souvenir stop, and return journey to Lahore."
+        ]
+      },
+      {
+        trip_id: "SAMPLE-MURREE-DAY",
+        destination: "Murree",
+        departure_city: "Islamabad",
+        travellers: 3,
+        days: 1,
+        nights: 0,
+        travel_category: "Budget",
+        transport_pref: "Bus",
+        accommodation_pref: "Guesthouse",
+        budget: 25000,
+        feasibility_status: "Within Budget",
+        cost_breakdown: {
+          rooms_required: 1,
+          transport_cost: 10500,
+          accommodation_cost: 0,
+          food_cost: 5610,
+          activities_misc_cost: 2550,
+          subtotal: 18660,
+          emergency_rate: 0.10,
+          emergency_allowance: 1866,
+          total_cost: 20526,
+          cost_per_person: 6842,
+          budget_difference: 4474
+        },
+        itinerary: [
+          "Day 1 (Day Trip - 0 Nights): Early departure from Islamabad to Murree by Bus; visit Mall Road & Patriata chairlift, enjoy local meals, and return to Islamabad by night."
+        ]
+      }
+    ];
+
+    const sampleBudgets = [
+      {
+        month: "2026-11",
+        budget_type: "Home & Kitchen",
+        total_amount: 85000,
+        category_planned: {
+          "Groceries": 32000,
+          "Utilities": 14000,
+          "Rent & Maintenance": 22000,
+          "Gas & Electricity": 9000,
+          "Household Supplies": 5000,
+          "Dining Out": 3000
+        },
+        expenses: [
+          { category: "Groceries", amount: 29500 },
+          { category: "Utilities", amount: 13200 },
+          { category: "Rent & Maintenance", amount: 22000 },
+          { category: "Gas & Electricity", amount: 10400 },
+          { category: "Household Supplies", amount: 4200 },
+          { category: "Dining Out", amount: 2500 }
+        ]
+      },
+      {
+        month: "2026-11",
+        budget_type: "Personal Finance",
+        total_amount: 60000,
+        category_planned: {
+          "Transport": 12000,
+          "Healthcare": 6000,
+          "Education": 15000,
+          "Personal Care": 5000,
+          "Entertainment": 7000,
+          "Savings & Investments": 15000
+        },
+        expenses: [
+          { category: "Transport", amount: 11500 },
+          { category: "Healthcare", amount: 4200 },
+          { category: "Education", amount: 15000 },
+          { category: "Personal Care", amount: 4600 },
+          { category: "Entertainment", amount: 8500 },
+          { category: "Savings & Investments", amount: 15000 }
+        ]
+      }
+    ];
+
+    let tripsData = [...sampleTrips];
+    let budgetsData = [...sampleBudgets];
+
+    function fmtPKR(val) {
+      const n = Number(val || 0);
+      return (n < 0 ? "-PKR " : "PKR ") + Math.abs(n).toLocaleString("en-PK", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function showTab(tab, btn) {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      document.getElementById("tripsSection").classList.toggle("hidden", tab !== "trips");
+      document.getElementById("budgetsSection").classList.toggle("hidden", tab !== "budgets");
+    }
+
+    function populateSelectors() {
+      const tSel = document.getElementById("tripSelect");
+      tSel.innerHTML = tripsData.map((t, i) =>
+        `<option value="${i}">${t.departure_city} → ${t.destination} (${t.days}D/${t.nights}N, ${t.travellers} pax)</option>`
+      ).join("");
+      const bSel = document.getElementById("budgetSelect");
+      bSel.innerHTML = budgetsData.map((b, i) =>
+        `<option value="${i}">${b.month} — ${b.budget_type} (${fmtPKR(b.total_amount)})</option>`
+      ).join("");
+      renderSelectedTrip();
+      renderSelectedBudget();
+    }
+
+    function renderSelectedTrip() {
+      const trip = tripsData[Number(document.getElementById("tripSelect").value || 0)];
+      if (!trip) return;
+      const cb = trip.cost_breakdown || {};
+      const isOk = trip.feasibility_status !== "Over Budget";
+      document.getElementById("tripMetrics").innerHTML = `
+        <div class="card"><div class="metric-label">User Budget</div><div class="metric-value">${fmtPKR(trip.budget)}</div></div>
+        <div class="card"><div class="metric-label">Estimated Total</div><div class="metric-value">${fmtPKR(cb.total_cost)}</div></div>
+        <div class="card"><div class="metric-label">Cost Per Person</div><div class="metric-value">${fmtPKR(cb.cost_per_person)}</div></div>
+        <div class="card"><div class="metric-label">Status</div><div class="metric-value"><span class="badge ${isOk ? "ok" : "over"}">${trip.feasibility_status}</span></div></div>
+      `;
+      const rows = [
+        ["Transport", `${trip.travellers} traveller(s) via ${trip.transport_pref}`, fmtPKR(cb.transport_cost)],
+        ["Accommodation", `${cb.rooms_required || 1} room(s) × ${trip.nights} night(s) (${trip.accommodation_pref})`, fmtPKR(cb.accommodation_cost)],
+        ["Food & Dining", `${trip.travellers} traveller(s) × ${trip.days} day(s)`, fmtPKR(cb.food_cost)],
+        ["Activities & Misc", `${trip.travel_category} category allowance`, fmtPKR(cb.activities_misc_cost)],
+        ["Emergency Allowance", `${Math.round((cb.emergency_rate || 0.1) * 100)}% of subtotal`, fmtPKR(cb.emergency_allowance)],
+        ["<strong>Total Estimated Cost</strong>", "Includes emergency buffer", `<strong>${fmtPKR(cb.total_cost)}</strong>`]
+      ];
+      document.getElementById("tripBreakdownBody").innerHTML = rows.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("");
+      document.getElementById("tripItineraryList").innerHTML = (trip.itinerary || []).map(item => `<li>${item}</li>`).join("");
+    }
+
+    function renderSelectedBudget() {
+      const b = budgetsData[Number(document.getElementById("budgetSelect").value || 0)];
+      if (!b) return;
+      const actualByCat = {};
+      (b.expenses || []).forEach(e => {
+        actualByCat[e.category] = (actualByCat[e.category] || 0) + Number(e.amount || 0);
+      });
+      const totalActual = Object.values(actualByCat).reduce((a, c) => a + c, 0);
+      const remaining = b.total_amount - totalActual;
+      const savings = Math.max(0, remaining);
+      const savingsPct = b.total_amount > 0 ? ((savings / b.total_amount) * 100).toFixed(2) : "0.00";
+      const over = totalActual > b.total_amount;
+
+      document.getElementById("budgetMetrics").innerHTML = `
+        <div class="card"><div class="metric-label">Total Budget</div><div class="metric-value">${fmtPKR(b.total_amount)}</div></div>
+        <div class="card"><div class="metric-label">Total Actual Spent</div><div class="metric-value">${fmtPKR(totalActual)}</div></div>
+        <div class="card"><div class="metric-label">Remaining Balance</div><div class="metric-value">${fmtPKR(remaining)}</div></div>
+        <div class="card"><div class="metric-label">Savings (${savingsPct}%)</div><div class="metric-value"><span class="badge ${over ? "over" : "ok"}">${over ? "Overspent" : fmtPKR(savings)}</span></div></div>
+      `;
+
+      const cats = new Set([...Object.keys(b.category_planned || {}), ...Object.keys(actualByCat)]);
+      document.getElementById("budgetCategoryBody").innerHTML = Array.from(cats).map(cat => {
+        const planned = Number((b.category_planned || {})[cat] || 0);
+        const actual = Number(actualByCat[cat] || 0);
+        const diff = planned - actual;
+        const isOver = actual > planned;
+        return `<tr>
+          <td>${cat}</td>
+          <td>${fmtPKR(planned)}</td>
+          <td>${fmtPKR(actual)}</td>
+          <td>${fmtPKR(diff)}</td>
+          <td><span class="badge ${isOver ? "over" : "ok"}">${isOver ? "Overspent" : "Within Plan"}</span></td>
+        </tr>`;
+      }).join("");
+    }
+
+    document.getElementById("jsonLoader").addEventListener("change", (ev) => {
+      const file = ev.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (Array.isArray(parsed.trips) && parsed.trips.length) {
+            tripsData = parsed.trips;
+            populateSelectors();
+            showTab("trips", document.querySelectorAll(".tab-btn")[0]);
+          } else if (Array.isArray(parsed.budgets) && parsed.budgets.length) {
+            budgetsData = parsed.budgets;
+            populateSelectors();
+            showTab("budgets", document.querySelectorAll(".tab-btn")[1]);
+          } else {
+            alert("JSON loaded, but no 'trips' or 'budgets' records were found.");
+          }
+        } catch (err) {
+          alert("Invalid JSON file: " + err.message);
+        }
+      };
+      reader.readAsText(file);
+    });
+
+    populateSelectors();
+  </script>
+</body>
+</html>
