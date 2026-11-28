@@ -1,0 +1,166 @@
+{
+  "note": "All cost figures are approximate planning estimates in Pakistani Rupees (PKR), not guaranteed market prices. Actual rates vary by season, fuel prices, and availability.",
+  "currency": "PKR",
+  "destinations": [
+    {
+      "name": "Murree",
+      "region": "Punjab (Galyat)",
+      "destination_type": "Mountains",
+      "transport_cost_per_person": 3500,
+      "accommodation_cost_per_room_night": 7500,
+      "food_cost_per_person_day": 2200,
+      "activities_misc_cost": 3000,
+      "room_capacity": 3,
+      "supported_categories": ["Budget", "Standard", "Premium"],
+      "highlights": [
+        "Mall Road & GPO Chowk walk",
+        "Patriata (New Murree) chairlift & cable car",
+        "Kashmir Point & Pindi Point viewpoints"
+      ]
+    },
+    {
+      "name": "Nathiagali",
+      "region": "Khyber Pakhtunkhwa (Galyat)",
+      "destination_type": "Mountains",
+      "transport_cost_per_person": 4200,
+      "accommodation_cost_per_room_night": 9000,
+      "food_cost_per_person_day": 2400,
+      "activities_misc_cost": 3500,
+      "room_capacity": 3,
+      "supported_categories": ["Budget", "Standard", "Premium"],
+      "highlights": [
+        "Pipeline Track scenic walk",
+        "Mushkpuri Top or Miranjani hike",
+        "Nathiagali Bazaar & pine forest trails"
+      ]
+    },
+    {
+      "name": "Swat",
+      "region": "Khyber Pakhtunkhwa",
+      "destination_type": "Mountains",
+      "transport_cost_per_person": 6500,
+      "accommodation_cost_per_room_night": 8000,
+      "food_cost_per_person_day": 2200,
+      "activities_misc_cost": 4500,
+      "room_capacity": 3,
+      "supported_categories": ["Budget", "Standard", "Premium"],
+      "highlights": [
+        "Malam Jabba ski resort & zip line",
+        "Mingora Bazaar & Swat Museum",
+        "Fizagat Park & riverside walk"
+      ]
+    },
+    {
+      "name": "Kalam",
+      "region": "Khyber Pakhtunkhwa (Upper Swat)",
+      "destination_type": "Lakes & Nature",
+      "transport_cost_per_person": 8500,
+      "accommodation_cost_per_room_night": 9500,
+      "food_cost_per_person_day": 2500,
+      "activities_misc_cost": 5500,
+      "room_capacity": 3,
+      "supported_categories": ["Budget", "Standard", "Premium"],
+      "highlights": [
+        "Mahodand Lake jeep excursion",
+        "Ushu Forest & Matiltan glacier views",
+        "Kalam River trout lunch & bazaar"
+      ]
+    },
+    {
+      "name": "Hunza",
+      "region": "Gilgit-Baltistan",
+      "destination_type": "Mountains",
+      "transport_cost_per_person": 16000,
+      "accommodation_cost_per_room_night": 11500,
+      "food_cost_per_person_day": 2800,
+      "activities_misc_cost": 7500,
+      "room_capacity": 2,
+      "supported_categories": ["Budget", "Standard", "Premium"],
+      "highlights": [
+        "Baltit Fort & Altit Fort heritage tour",
+        "Attabad Lake boating & Passu Cones",
+        "Eagle's Nest sunset viewpoint & Karimabad"
+      ]
+    },
+    {
+      "name": "Skardu",
+      "region": "Gilgit-Baltistan",
+      "destination_type": "Lakes & Nature",
+      "transport_cost_per_person": 18500,
+      "accommodation_cost_per_room_night": 12000,
+      "food_cost_per_person_day": 3000,
+      "activities_misc_cost": 8500,
+      "room_capacity": 2,
+      "supported_categories": ["Budget", "Standard", "Premium"],
+      "highlights": [
+        "Shangrila Resort & Lower Kachura Lake",
+        "Upper Kachura Lake & Soq Valley",
+        "Deosai Plains or Shigar Fort excursion"
+      ]
+    },
+    {
+      "name": "Naran",
+      "region": "Khyber Pakhtunkhwa (Kaghan Valley)",
+      "destination_type": "Lakes & Nature",
+      "transport_cost_per_person": 7500,
+      "accommodation_cost_per_room_night": 9000,
+      "food_cost_per_person_day": 2500,
+      "activities_misc_cost": 6000,
+      "room_capacity": 3,
+      "supported_categories": ["Budget", "Standard", "Premium"],
+      "highlights": [
+        "Lake Saif-ul-Mulook jeep ride",
+        "Babusar Top & Lulusar Lake drive",
+        "Kunhar River rafting & Naran Bazaar"
+      ]
+    },
+    {
+      "name": "Lahore",
+      "region": "Punjab",
+      "destination_type": "Historical Places",
+      "transport_cost_per_person": 4000,
+      "accommodation_cost_per_room_night": 8500,
+      "food_cost_per_person_day": 2600,
+      "activities_misc_cost": 3500,
+      "room_capacity": 2,
+      "supported_categories": ["Budget", "Standard", "Premium"],
+      "highlights": [
+        "Badshahi Mosque, Lahore Fort & Walled City",
+        "Shalimar Gardens & Lahore Museum",
+        "Food Street dinner & Wagah Border ceremony"
+      ]
+    },
+    {
+      "name": "Islamabad",
+      "region": "Islamabad Capital Territory",
+      "destination_type": "Historical Places",
+      "transport_cost_per_person": 4500,
+      "accommodation_cost_per_room_night": 10000,
+      "food_cost_per_person_day": 2700,
+      "activities_misc_cost": 3500,
+      "room_capacity": 2,
+      "supported_categories": ["Budget", "Standard", "Premium"],
+      "highlights": [
+        "Faisal Mosque & Daman-e-Koh viewpoint",
+        "Pakistan Monument & Lok Virsa Museum",
+        "Rawal Lake & Saidpur Village heritage walk"
+      ]
+    },
+    {
+      "name": "Chitral",
+      "region": "Khyber Pakhtunkhwa",
+      "destination_type": "Mountains",
+      "transport_cost_per_person": 13500,
+      "accommodation_cost_per_room_night": 8500,
+      "food_cost_per_person_day": 2400,
+      "activities_misc_cost": 5500,
+      "room_capacity": 3,
+      "supported_categories": ["Budget", "Standard"],
+      "highlights": [
+        "Kalash Valleys cultural visit",
+        "Chitral Fort & Shahi Mosque",
+        "Garam Chashma hot springs"
+      ]
+    }
+  ]
+}
